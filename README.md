@@ -15,14 +15,13 @@ WebSocket updates — all backed by Django REST Framework, Django Channels, Post
              ▼
      ┌───────────────┐
      │   
-     │   HTTPS/TLS   │  :443
+     │   HTTPS/  │  :443
      └───────┬───────┘
              │
        ┌─────┴──────┐
        │             │
        ▼             ▼
-  Next.js :3000  Django/Daphne :8000
-  (App Router)  (REST + WebSockets)
+  Next.js :3000  
                      │
           ┌──────────┴                     │
           ▼             
