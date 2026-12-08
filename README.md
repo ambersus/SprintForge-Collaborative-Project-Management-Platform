@@ -3,7 +3,7 @@
 SprintForge is a Docker-first, full-stack collaborative SDE project delivery application.
 It provides projects, Kanban task management, issues, comments, sprint planning, project membership,
 RBAC roles (Owner / Admin / Member / Viewer), notifications, activity history, and real-time
-WebSocket updates — all backed by Django REST Framework, Django Channels, PostgreSQL, and Redis.
+WebSocket updates — all backed by Django REST Framework, Django Channels
 
 ---
 
@@ -76,26 +76,4 @@ npm run dev
 ```
 
 ---
-
----
-
-## Engineering Notes
-
-- **Authentication**: JWT access/refresh tokens (djangorestframework-simplejwt). Tokens are stored in `localStorage` on the client.
-- **RBAC**: Owner, Admin, Member, Viewer — enforced server-side in API views.
-- **Optimistic concurrency**: Task mutations require the current `version` field; stale writes receive a 400 response.
-- **Real-time**: Django Channels broadcasts project events through Redis. The browser connects via WebSocket with a JWT token query parameter.
-- **File uploads**: Up to 10 MiB. Stored in `MEDIA_ROOT` (a persistent Docker volume in production).
-- **Sprint analytics**: Completion percentage and per-assignee workload from persisted task state.
-- **Health check**: `GET /health/` returns `{"status": "ok"}` — used by Docker, Caddy, and monitoring.
-
----
-
-## CI / CD
-
-GitHub Actions runs on every push and pull request:
-
-- `backend`: migration drift detection, Django migrate, collectstatic, pytest
-- `frontend`: `npm ci`, Vitest, `npm run build` (production build verification)
-- `docker-build`: builds both images for `linux/amd64` and `linux/arm64` (Oracle Ampere compatibility)
 
